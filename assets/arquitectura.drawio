@@ -1,0 +1,94 @@
+<mxfile host="embed.diagrams.net">
+  <diagram name="Arquitectura" id="organtrack">
+    <mxGraphModel dx="1256" dy="737" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lane_iot" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;verticalAlign=top;fontStyle=1;spacingTop=4;fillColor=#d5e8d4;strokeColor=#82b366;" value="Capa de nodos IoT" vertex="1">
+          <mxGeometry height="420" width="260" x="10" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nevera" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#ffffff;strokeColor=#82b366;" value="&lt;b&gt;Nevera (ESP32 FireBeetle)&lt;/b&gt;&lt;br&gt;&lt;br&gt;DHT11, LM35&lt;br&gt;Hall, MMA8452Q&lt;br&gt;Pulsador, RFID/NFC&lt;br&gt;Buzzer, LED RGB" vertex="1">
+          <mxGeometry height="210" width="220" x="30" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="movil" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;dashed=1;fontColor=#666666;strokeColor=#999999;fillColor=#f5f5f5;" value="Móvil del equipo&lt;br&gt;BLE + GPS" vertex="1">
+          <mxGeometry height="70" width="220" x="20" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="broker" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;b&gt;Broker MQTT&lt;/b&gt;&lt;br&gt;test.mosquitto.org" vertex="1">
+          <mxGeometry height="80" width="170" x="330" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="usuario" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Coordinación de trasplantes&lt;br&gt;(navegador web)" vertex="1">
+          <mxGeometry height="60" width="170" x="330" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_cloud" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;verticalAlign=top;fontStyle=1;spacingTop=4;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="GitHub Codespaces" vertex="1">
+          <mxGeometry height="320" width="380" x="580" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_nr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;verticalAlign=top;fontStyle=1;spacingTop=4;fillColor=#ffffff;strokeColor=#6c8ebf;fontStyle=0;" value="Node-RED" vertex="1">
+          <mxGeometry height="260" width="340" x="600" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="proc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Procesado y alarmas" vertex="1">
+          <mxGeometry height="70" width="150" x="620" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="integ" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Tiempo y ruta" vertex="1">
+          <mxGeometry height="70" width="150" x="780" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="dash" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Dashboard" vertex="1">
+          <mxGeometry height="60" width="300" x="630" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="owm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#f8cecc;strokeColor=#b85450;" value="OpenWeatherMap" vertex="1">
+          <mxGeometry height="50" width="150" x="590" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="osm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#f8cecc;strokeColor=#b85450;" value="OpenStreetMap&lt;br&gt;(OSRM)" vertex="1">
+          <mxGeometry height="50" width="150" x="820" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="futuro" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;dashed=1;fontColor=#666666;strokeColor=#999999;fillColor=#f5f5f5;" value="Prometheus&lt;br&gt;Alertmanager&lt;br&gt;Grafana" vertex="1">
+          <mxGeometry height="100" width="150" x="1010" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="nevera" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.619;entryX=0;entryY=0.125;" target="broker" value="datos">
+          <mxGeometry relative="1" x="0.3" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="broker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.875;entryX=1;entryY=0.905;" target="nevera" value="órdenes">
+          <mxGeometry relative="1" x="-0.3" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="broker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.143;" target="proc" value="datos">
+          <mxGeometry relative="1" x="-0.35" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.571;entryX=1;entryY=0.875;" target="broker" value="órdenes">
+          <mxGeometry relative="1" x="0.35" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.215;entryY=0.995;entryDx=0;entryDy=0;entryPerimeter=0;" target="dash" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="integ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.75;entryY=1;" target="dash" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="integ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;startArrow=block;startFill=1;exitX=0.25;exitY=1;entryX=0.75;entryY=0;" target="owm" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="817.5" y="400" />
+              <mxPoint x="702.5" y="400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="integ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;startArrow=block;startFill=1;exitX=0.75;exitY=1;entryX=0.75;entryY=0;" target="osm" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="892.5" y="400" />
+              <mxPoint x="932.5" y="400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="usuario" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;startArrow=block;startFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="dash" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="movil" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;strokeColor=#999999;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" target="broker" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="lane_nr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;strokeColor=#999999;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="futuro" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

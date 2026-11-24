@@ -10,9 +10,9 @@ Se encarga de todo lo que sale de la nevera por radio, salvo MQTT. Esto incluye 
 
 | Componente | Función |
 |---|---|
-| Lector RFID/NFC | Traspasos de custodia |
+| Lector RFID/NFC (pendiente) | Traspasos de custodia |
 | Pulsador | Confirmar la entrega |
-| BLE del ESP32 | Enlace con el móvil del equipo |
+| BLE de la Raspberry Pi 5 | Enlace con el móvil del equipo |
 
 </div>
 

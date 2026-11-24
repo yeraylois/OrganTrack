@@ -12,7 +12,7 @@ Lleva la parte que vive fuera de la nevera: el broker MQTT, las alarmas, el dash
 |---|---|
 | Broker MQTT | Datos de la nevera y órdenes de vuelta |
 | Dashboard 2.0 | Seguimiento del traslado |
-| Buzzer y LED RGB | Avisos que la nube activa en la caja |
+| Buzzer pasivo y módulo semáforo (Keyestudio) | Avisos que la nube activa en la caja |
 
 </div>
 

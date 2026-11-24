@@ -5,7 +5,7 @@ Un órgano para trasplante sale del hospital donante en una nevera con hielo y t
 </p>
 
 <p align="justify">
-OrganTrack es esa misma nevera con un ESP32 dentro. Mide la temperatura del órgano y la del hielo, la humedad, las aperturas de la tapa y la aceleración, y manda cada lectura por MQTT a un Node-RED en la nube. Allí se lleva la cuenta del tiempo de isquemia, se estima cuánto falta para llegar al hospital con las rutas de OpenStreetMap y se mira qué tiempo hace en la carretera con OpenWeatherMap. Si algo se sale de rango, la caja pita y el LED pasa a rojo.
+OrganTrack es esa misma nevera con una Raspberry Pi 5 dentro. Mide la temperatura y la humedad junto al órgano, las aperturas de la tapa y la aceleración, y manda cada lectura por MQTT a un Node-RED en la nube. Allí se lleva la cuenta del tiempo de isquemia, se estima cuánto falta para llegar al hospital con las rutas de OpenStreetMap y se mira qué tiempo hace en la carretera con OpenWeatherMap. Si algo se sale de rango, la caja pita y el semáforo pasa a rojo.
 </p>
 
 ## Hardware
@@ -14,14 +14,13 @@ OrganTrack es esa misma nevera con un ESP32 dentro. Mide la temperatura del órg
 
 | Elemento | Para qué |
 |---|---|
-| ESP32 FireBeetle | Controlador de la nevera |
-| DHT11 | Temperatura y humedad junto al órgano |
-| LM35 | Temperatura del hielo |
-| Sensor Hall | Apertura de la tapa |
-| MMA8452Q | Golpes y caídas |
+| Raspberry Pi 5 de 8 GB (Hutopi) | Nodo central de la nevera |
+| DHT11 (Keyestudio) | Temperatura y humedad junto al órgano |
+| Sensor Hall KS0020 (Keyestudio) | Apertura de la tapa |
+| MPU-6050 (GY-521) | Golpes y caídas |
 | Pulsador | Confirmar la entrega |
-| Buzzer y LED RGB | Avisos en la propia caja |
-| Lector RFID/NFC | Traspasos de custodia |
+| Buzzer pasivo y módulo semáforo (Keyestudio) | Avisos en la propia caja |
+| Lector RFID/NFC (pendiente) | Traspasos de custodia |
 
 </div>
 

@@ -7,7 +7,7 @@
         <mxCell id="lane_iot" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;verticalAlign=top;fontStyle=1;spacingTop=4;fillColor=#d5e8d4;strokeColor=#82b366;" value="Capa de nodos IoT" vertex="1">
           <mxGeometry height="420" width="260" x="10" y="60" as="geometry" />
         </mxCell>
-        <mxCell id="nevera" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#ffffff;strokeColor=#82b366;" value="&lt;b&gt;Nevera (ESP32 FireBeetle)&lt;/b&gt;&lt;br&gt;&lt;br&gt;DHT11, LM35&lt;br&gt;Hall, MMA8452Q&lt;br&gt;Pulsador, RFID/NFC&lt;br&gt;Buzzer, LED RGB" vertex="1">
+        <mxCell id="nevera" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#ffffff;strokeColor=#82b366;" value="&lt;b&gt;Nevera (Raspberry Pi 5)&lt;/b&gt;&lt;br&gt;&lt;br&gt;DHT11, Hall KS0020&lt;br&gt;MPU-6050 (GY-521)&lt;br&gt;Pulsador, RFID/NFC (pendiente)&lt;br&gt;Buzzer, semáforo" vertex="1">
           <mxGeometry height="210" width="220" x="30" y="100" as="geometry" />
         </mxCell>
         <mxCell id="movil" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;dashed=1;fontColor=#666666;strokeColor=#999999;fillColor=#f5f5f5;" value="Móvil del equipo&lt;br&gt;BLE + GPS" vertex="1">

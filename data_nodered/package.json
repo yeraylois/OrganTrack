@@ -1,0 +1,10 @@
+{
+  "name": "organtrack-nodered",
+  "description": "Nodos adicionales de Node-RED para OrganTrack",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@flowfuse/node-red-dashboard": "1.37.0",
+    "node-red-node-openweathermap": "1.0.1"
+  }
+}

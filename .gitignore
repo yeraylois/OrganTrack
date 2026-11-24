@@ -1,3 +1,6 @@
 node_modules/
 nodered.log
-datos_nodered/
+data_nodered/.config.*
+data_nodered/.flows*.backup
+data_nodered/.flows_cred*.backup
+data_nodered/lib/

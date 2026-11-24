@@ -1,0 +1,15 @@
+{
+  "name": "OrganTrack",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "secrets": {
+    "OWM_API_KEY": {
+      "description": "API key de OpenWeatherMap"
+    }
+  },
+  "forwardPorts": [1880],
+  "portsAttributes": {
+    "1880": { "label": "Node-RED", "onAutoForward": "openBrowser" }
+  },
+  "postCreateCommand": "cd data_nodered && pnpm install --frozen-lockfile",
+  "postAttachCommand": "pnpm dlx node-red@5.0.10 --userDir ./data_nodered"
+}

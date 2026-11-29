@@ -1,11 +1,8 @@
-#!/usr/bin/env python3
 """
 OrganTrack - nodo IoT real sobre Raspberry Pi 5.
 
 Punto 3: publica datos por MQTT en OrganTrackG1UDCnevera01.
 Punto 4: se suscribe a OrganTrackG1UDCcmd01 y manda los actuadores (buzzer + LED).
-
-IMPORTANTE: los pines de abajo ya estan rellenados segun tu esquematico (BCM).
 """
 
 import json
@@ -17,7 +14,7 @@ import paho.mqtt.client as mqtt
 from gpiozero import Button, DigitalOutputDevice, PWMOutputDevice
 
 # ---------------------------------------------------------------------------
-# CONFIGURACION MQTT (la misma que ya usa Node-RED en data_nodered/flows.json)
+# CONFIGURACION MQTT
 # ---------------------------------------------------------------------------
 BROKER = "test.mosquitto.org"
 PORT = 1883
@@ -27,7 +24,6 @@ CLIENT_ID = "organtrack-pi5-" + os.uname().nodename  # debe ser unico
 PUBLICAR_CADA = 3  # segundos
 
 # ---------------------------------------------------------------------------
-# PINES SEGUN TU ESQUEMATICO (todos BCM; en Blinka, board.D4 = GPIO4)
 #   MPU6050: SDA = GPIO2, SCL = GPIO3 (I2C hardware de la Pi)
 #   DHT11:   GPIO4  -> pin fisico 7
 #   Hall:    GPIO17 -> pin fisico 11
@@ -46,20 +42,15 @@ PIN_BOTON = 24         # pulsador
 # El modulo semaforo de Keyestudio se enciende con nivel alto.
 LED_ACTIVO_ALTO = True
 
-# El modulo Hall suele dar 0 cuando el iman esta cerca (tapa cerrada).
-# Si en tu modulo es al reves, cambia esta constante a False.
 HALL_INVERTIDO = True
 
-# DHT11: GPIO (BCM). OJO: en Adafruit Blinka, board.D4 = GPIO4 = pin fisico 7.
-# (board.D7 seria GPIO7, NO el pin fisico 7.)
+# DHT11: GPIO (BCM)
 PIN_DHT = 4
 
 # MPU6050 por I2C: SDA GPIO2 / SCL GPIO3.
-# Activa I2C en la Pi con: sudo raspi-config -> Interface Options -> I2C
 ACELE_I2C = True
 DIR_MPU = 0x68
 
-# Posicion fija de salida (CHUS). La Pi no lleva GPS en este montaje.
 LAT = 42.8695
 LON = -8.5682
 
@@ -75,7 +66,7 @@ leds = {
     "verde": DigitalOutputDevice(PIN_VERDE, initial_value=False),
 }
 
-# DHT11 (Adafruit Blinka: board.D4 = GPIO4 = pin fisico 7)
+# DHT11
 dht = None
 if PIN_DHT is not None:
     try:
@@ -86,7 +77,7 @@ if PIN_DHT is not None:
     except Exception as exc:  # si falla, el nodo sigue funcionando con el ultimo valor
         print("DHT11 no disponible: %s" % exc, flush=True)
 
-# Acelerometro I2C opcional (MPU6050 / GY-521).
+# Acelerometro I2C.
 bus = None
 if ACELE_I2C:
     from smbus2 import SMBus
@@ -97,7 +88,7 @@ if ACELE_I2C:
     time.sleep(0.2)
 
 # ---------------------------------------------------------------------------
-# ESTADO (los valores quedan para que Node-RED no descarte el mensaje)
+# ESTADO
 # ---------------------------------------------------------------------------
 ESTADO_FILE = Path(__file__).with_name("estado.json")
 ultimos = {
@@ -144,8 +135,6 @@ def leer_dht():
 
 
 def leer_temperatura_hielo():
-    # El LM35 es analogico y la Pi 5 no tiene ADC.
-    # Si usas MCP3008/ADS1115, sustituye esta funcion por la lectura real.
     return ultimos["temperaturaHielo"]
 
 
@@ -172,7 +161,7 @@ def leer_aceleracion():
 
 
 # ---------------------------------------------------------------------------
-# ACTUADORES (comandos que llegan desde Node-RED)
+# ACTUADORES
 # ---------------------------------------------------------------------------
 COLORES = ("verde", "ambar", "rojo")
 ALIAS_COLORES = {"amarillo": "ambar", "yellow": "ambar"}  # "Avisar equipo" usa "amarillo"
@@ -273,7 +262,7 @@ def main():
         client.loop_stop()
         client.disconnect()
         if dht is not None:
-            dht.exit()  # libera la cola de mensajes de Blinka (evita error al salir)
+            dht.exit()  
         buzzer.close()
         for salida in leds.values():
             salida.close()

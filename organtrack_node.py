@@ -189,6 +189,7 @@ def orden_valida(orden):
     return (
         isinstance(orden, dict)
         and isinstance(orden.get("buzzer"), bool)
+        and isinstance(orden.get("led"), str)
         and normalizar_color(orden.get("led")) in COLORES
     )
 
@@ -206,7 +207,10 @@ def on_message(client, userdata, msg):
         print("Mensaje no JSON descartado: %r" % msg.payload, flush=True)
         return
     if orden_valida(orden):
-        aplicar_orden(orden)
+        try:
+            aplicar_orden(orden)
+        except Exception as exc:
+            print("Error aplicando la orden %r: %s" % (orden, exc), flush=True)
     else:
         print("Orden descartada por formato: %r" % (orden,), flush=True)
 

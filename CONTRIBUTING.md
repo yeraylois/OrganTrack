@@ -15,16 +15,10 @@ fix: keep the node alive on malformed MQTT orders
 
 ## Sign-off
 
-Signing off is mandatory. Every commit carries a `Signed-off-by` trailer with the identity of whoever wrote it, which `git commit -s` adds:
+Signing off is mandatory: the commit that lands on `main` carries one `Signed-off-by` line for each author and co-author. Sign your commits with `git commit -s`, and add anyone who worked with you as a co-author:
 
 ```
-git commit -s -m "fix: keep the node alive on malformed MQTT orders"
+git commit -s -m "feat: run the cooler node on the Raspberry Pi 5" -m "Co-authored-by: Name Surname <email>"
 ```
 
-The squash merge takes the PR description as the commit body on `main`, so the description must end with that same line as well:
-
-```
-Signed-off-by: Name Surname <email>
-```
-
-A workflow fails the pull request when the description or any of its commits lacks the trailer.
+Leave `Signed-off-by` out of the PR description. On a squash merge GitHub copies the sign-offs from the commits, and the Sign-off workflow adds to the description one line for every author or co-author who has not signed any commit, with the name and email that appear in the commit. Nobody ends up signed twice.

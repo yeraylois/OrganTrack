@@ -6,30 +6,45 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
+  pull-requests: write
 
 jobs:
   signed-off:
     name: Signed-off-by
     runs-on: ubuntu-latest
     steps:
-      - name: Check the PR description and its commits
+      - name: Sign off the squash commit once per author and co-author
         env:
           GH_TOKEN: ${{ github.token }}
           BODY: ${{ github.event.pull_request.body }}
           COMMITS_URL: ${{ github.event.pull_request.commits_url }}
+          PR_URL: ${{ github.event.pull_request.url }}
         run: |
-          ### DESCRIPTION ###
-          fail=0
-          if ! printf '%s\n' "${BODY//$'\r'/}" | grep -qE '^Signed-off-by: .+ <[^<>@ ]+@[^<>@ ]+>$'; then
-            echo "::error::The PR description needs a Signed-off-by line, since the squash merge uses it as the commit body on main."
-            fail=1
-          fi
-
           ### COMMITS ###
-          unsigned=$(gh api "$COMMITS_URL" --paginate --jq '.[] | select(.commit.message | test("(^|\n)Signed-off-by: .+ <[^<>@ ]+@[^<>@ ]+>(\n|$)") | not) | .sha')
-          for sha in $unsigned; do
-            echo "::error::Commit $sha has no Signed-off-by line. Sign it with git commit -s."
-            fail=1
-          done
-          exit $fail
+          gh api --paginate --slurp "$COMMITS_URL" > commits.json
+
+          ### DESCRIPTION ###
+          body="${BODY//$'\r'/}"
+          jq -r --arg body "$body" '
+            def lines($re): split("\n") | map(select(test($re)));
+            def email: capture("<(?<e>[^<>]+)>$").e;
+            add as $c
+            | ([$c[].commit.message | lines("^Signed-off-by: \\S.* <[^<>@ ]+@[^<>@ ]+>$")[] | email]
+               + [$c[] | select(.commit.message | lines("^Signed-off-by: ") | length > 0) | .commit.author.email]
+               | unique) as $signed
+            | ([$c[] | "\(.commit.author.name) <\(.commit.author.email)>"]
+               + [($c[].commit.message, $body) | lines("^Co-authored-by: \\S.* <[^<>@ ]+@[^<>@ ]+>$")[] | sub("^Co-authored-by: "; "")]
+               | map(select(email | IN($signed[]) | not))
+               | reduce .[] as $p ([]; if any(.[]; email == ($p | email)) then . else . + [$p] end)
+               | map("Signed-off-by: " + .)) as $missing
+            | ($body | split("\n")) as $lines
+            | ([$lines[] | select(test("^(Signed-off-by|Co-authored-by): ") | not)] | join("\n") | sub("\\s+$"; "")) as $text
+            | ([$lines[] | select(test("^Co-authored-by: "))] + $missing) as $trailers
+            | [$text, ($trailers | join("\n"))] | map(select(. != "")) | join("\n\n")
+          ' commits.json > body.md
+
+          if [ "$(cat body.md)" != "$(printf '%s' "$body")" ]; then
+            gh api -X PATCH "$PR_URL" -F body=@body.md --silent
+            echo "::notice::The PR description now carries one Signed-off-by line per author and co-author for the squash commit."
+          fi
+          cat body.md

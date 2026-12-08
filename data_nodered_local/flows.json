@@ -1,0 +1,353 @@
+[
+    {
+        "id": "68644e26d21c97fd",
+        "type": "tab",
+        "label": "Cloudlet Node",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "11e53d7dd99ba256",
+        "type": "mqtt-broker",
+        "name": "Cloudlet Broker",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "52ae74624c7ce326",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "dd83ecfe38ee3e66",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "7b35d6955b47045e",
+        "type": "ui-page",
+        "name": "Cloudlet Node",
+        "ui": "52ae74624c7ce326",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "dd83ecfe38ee3e66",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "51e34c4f27d177ff",
+        "type": "ui-group",
+        "name": "Practica4",
+        "page": "7b35d6955b47045e",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "590e68ad9bafc00f",
+        "type": "debug",
+        "z": "68644e26d21c97fd",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "e419ea4af2536a3d",
+        "type": "mqtt in",
+        "z": "68644e26d21c97fd",
+        "name": "Datos Nodo nevera01",
+        "topic": "OrganTrackG1UDCnevera01",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "11e53d7dd99ba256",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 220,
+        "y": 100,
+        "wires": [
+            [
+                "590e68ad9bafc00f"
+            ]
+        ]
+    },
+    {
+        "id": "2000f06a07949aff",
+        "type": "ui-button",
+        "z": "68644e26d21c97fd",
+        "group": "51e34c4f27d177ff",
+        "name": "Avisar Equipo",
+        "label": "Avisar Equipo",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "phone-alert",
+        "iconPosition": "left",
+        "payload": "{\"buzzer\":true,\"led\":\"ambar\"}",
+        "payloadType": "json",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 220,
+        "y": 500,
+        "wires": [
+            [
+                "9d70703c1bd6b293"
+            ]
+        ]
+    },
+    {
+        "id": "4d6dc3f944022ee6",
+        "type": "ui-dropdown",
+        "z": "68644e26d21c97fd",
+        "group": "51e34c4f27d177ff",
+        "name": "LED",
+        "label": "LED",
+        "tooltip": "",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "multiple": false,
+        "chips": false,
+        "clearable": false,
+        "options": [
+            {
+                "label": "Verde",
+                "value": "verde",
+                "type": "str"
+            },
+            {
+                "label": "Rojo",
+                "value": "rojo",
+                "type": "str"
+            },
+            {
+                "label": "Ambar",
+                "value": "ambar",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "led",
+        "topicType": "str",
+        "className": "",
+        "typeIsComboBox": true,
+        "msgTrigger": "onChange",
+        "x": 230,
+        "y": 400,
+        "wires": [
+            [
+                "43e8b94eb85f2f7e"
+            ]
+        ]
+    },
+    {
+        "id": "50853083e43b05e4",
+        "type": "ui-switch",
+        "z": "68644e26d21c97fd",
+        "name": "Buzzer",
+        "label": "switch",
+        "group": "51e34c4f27d177ff",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "buzzer",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 220,
+        "y": 300,
+        "wires": [
+            [
+                "43e8b94eb85f2f7e"
+            ]
+        ]
+    },
+    {
+        "id": "43e8b94eb85f2f7e",
+        "type": "function",
+        "z": "68644e26d21c97fd",
+        "name": "Orden Actuadores",
+        "func": "let estado = context.get('estado') || { buzzer: false, led: 'verde' };\nestado[msg.topic] = msg.payload;\ncontext.set('estado', estado);\nnode.status({ fill: 'blue', shape: 'dot', text: `buzzer ${estado.buzzer ? 'ON' : 'OFF'} · LED ${estado.led}` });\nmsg.payload = { buzzer: estado.buzzer, led: estado.led };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 340,
+        "wires": [
+            [
+                "43d744fa938e392a"
+            ]
+        ]
+    },
+    {
+        "id": "9d70703c1bd6b293",
+        "type": "trigger",
+        "z": "68644e26d21c97fd",
+        "name": "Pitido 2s",
+        "op1": "",
+        "op2": "{\"buzzer\":false,\"led\":\"ambar\"}",
+        "op1type": "pay",
+        "op2type": "json",
+        "duration": "2",
+        "extend": false,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 500,
+        "y": 500,
+        "wires": [
+            [
+                "43d744fa938e392a"
+            ]
+        ]
+    },
+    {
+        "id": "43d744fa938e392a",
+        "type": "mqtt out",
+        "z": "68644e26d21c97fd",
+        "name": "Ordenes a nevera",
+        "topic": "OrganTrackG1UDCcmd01",
+        "qos": "1",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "11e53d7dd99ba256",
+        "x": 810,
+        "y": 400,
+        "wires": []
+    }
+]

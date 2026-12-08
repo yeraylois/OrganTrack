@@ -1,1 +1,6 @@
-{"owm":{"apikey":"${OWM_API_KEY}"},"fb9987abc2b110ae":{}}
+{
+    "owm": {
+        "apikey": "${OWM_API_KEY}"
+    },
+    "7852d57d243b6dc2": {}
+}

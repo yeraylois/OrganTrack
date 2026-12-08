@@ -9,10 +9,10 @@ importers:
   .:
     dependencies:
       '@flowfuse/node-red-dashboard':
-        specifier: 1.37.0
-        version: 1.37.0(debug@4.4.3)
+        specifier: ~1.38.0
+        version: 1.38.0(debug@4.4.3)
       node-red-node-openweathermap:
-        specifier: 1.0.1
+        specifier: ~1.0.1
         version: 1.0.1
 
 packages:
@@ -34,8 +34,8 @@ packages:
     resolution: {integrity: sha512-/XKpKDakL//LZ66bq1XsZOswuqeI5MZqPLDu18o3XdkU1fNJ7bdPtzgnc4ZNS+bBGHV0FJG8jjb8SwcC3nNVQQ==}
     engines: {node: '>=6.9.0'}
 
-  '@flowfuse/node-red-dashboard@1.37.0':
-    resolution: {integrity: sha512-UZ0HcOtXfU0912ZWlaTjPc7Eyo83pP72HwNgVfe4y9eGx8iYIjWCYyWSYElN0vmD7aEm1NwfhYOxfN9U1b8VOw==}
+  '@flowfuse/node-red-dashboard@1.38.0':
+    resolution: {integrity: sha512-cRkdoEmeC+UlNtMLSaTbPXZ3KjwiFEtyojzzwc3g8g8kBPkPavPJhGZOYoWAOrTtj29QPSefkdwS0O8+wl8UWg==}
     engines: {node: '>=14'}
 
   '@jridgewell/sourcemap-codec@1.6.0':
@@ -824,7 +824,7 @@ snapshots:
       '@babel/helper-string-parser': 7.29.15
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@flowfuse/node-red-dashboard@1.37.0(debug@4.4.3)':
+  '@flowfuse/node-red-dashboard@1.38.0(debug@4.4.3)':
     dependencies:
       acorn: 8.19.0
       axios: 1.21.1(debug@4.4.3)

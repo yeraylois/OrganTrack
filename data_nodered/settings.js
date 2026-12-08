@@ -1,4 +1,5 @@
 module.exports = {
     flowFile: "flows.json",
-    credentialSecret: false
+    credentialSecret: false,
+    flowFilePretty: true
 }
